@@ -1,6 +1,6 @@
 name: Auto-tag
 on:
-  pull_request_target:
+  pull_request:
     types:
       - closed
     branches:
@@ -12,7 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      # Do not check out PR code in this privileged workflow.
       - name: Create release tag
         env:
           GH_TOKEN: ${{ secrets.OPENSOURCE_PAT }} # Use PAT to trigger the tag-push publish workflow.
