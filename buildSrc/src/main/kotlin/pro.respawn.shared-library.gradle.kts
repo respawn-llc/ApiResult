@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsBinaryMode
 
 plugins {
@@ -5,7 +7,7 @@ plugins {
     id("com.android.kotlin.multiplatform.library")
 }
 
-kotlin {
+extensions.configure<KotlinMultiplatformExtension> {
     explicitApi()
     withSourcesJar()
     compilerOptions {
@@ -20,7 +22,7 @@ kotlin {
             freeCompilerArgs.addAll(Config.jvmCompilerArgs)
         }
     }
-    android {
+    targets.withType<KotlinMultiplatformAndroidLibraryTarget>().configureEach {
         namespace = Config.namespace
         compileSdk(Config.compileSdk)
         minSdk = Config.minSdk
