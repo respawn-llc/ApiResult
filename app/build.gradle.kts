@@ -2,6 +2,7 @@ import com.android.build.api.variant.HostTestBuilder
 
 plugins {
     id("com.android.application")
+    detektConvention
     alias(libs.plugins.compose.compiler)
 }
 

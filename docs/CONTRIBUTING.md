@@ -1,5 +1,3 @@
-# Contributing
-
 * To build the project, you will need the following in your local.properties:
     ```properties
     # only required for publishing
@@ -19,6 +17,6 @@
     * Compose plugin
 
 * Before pushing, make sure the following tasks pass:
-    * `gradle detektFormat`
+    * `gradle detektAll`
     * `gradle assemble`
     * `gradle allTests`
