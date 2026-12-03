@@ -1,16 +1,63 @@
-import org.gradle.kotlin.dsl.kotlin
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsBinaryMode
 
 plugins {
     kotlin("multiplatform")
-    id("com.android.library")
+    id("com.android.kotlin.multiplatform.library")
 }
 
 kotlin {
-    @OptIn(ExperimentalKotlinGradlePluginApi::class)
-    configureMultiplatform(this)
-}
-
-android {
-    configureAndroidLibrary(this)
+    explicitApi()
+    withSourcesJar()
+    compilerOptions {
+        extraWarnings = true
+        progressiveMode = true
+        optIn.addAll(Config.optIns)
+        freeCompilerArgs.addAll(Config.compilerArgs)
+    }
+    jvm {
+        compilerOptions {
+            jvmTarget = Config.jvmTarget
+            freeCompilerArgs.addAll(Config.jvmCompilerArgs)
+        }
+    }
+    android {
+        namespace = Config.namespace
+        compileSdk(Config.compileSdk)
+        minSdk = Config.minSdk
+        compilerOptions {
+            jvmTarget = Config.jvmTarget
+            freeCompilerArgs.addAll(Config.jvmCompilerArgs)
+        }
+    }
+    js {
+        browser()
+        nodejs()
+        binaries.library()
+        binaries.configureEach {
+            if (mode == KotlinJsBinaryMode.PRODUCTION) {
+                linkTask.configure { compilerOptions.freeCompilerArgs.add("-Xenable-advanced-optimizations") }
+            }
+        }
+    }
+    wasmJs {
+        outputModuleName = project.name
+        browser()
+        nodejs()
+        binaries.library()
+        compilerOptions.freeCompilerArgs.addAll(Config.wasmCompilerArgs)
+    }
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+    wasmWasi { wasmtime() }
+    linuxX64()
+    linuxArm64()
+    mingwX64()
+    iosArm64()
+    iosSimulatorArm64()
+    iosX64()
+    macosArm64()
+    tvosArm64()
+    tvosSimulatorArm64()
+    watchosArm64()
+    watchosDeviceArm64()
+    watchosSimulatorArm64()
 }

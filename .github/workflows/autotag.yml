@@ -1,6 +1,6 @@
 name: Auto-tag
 on:
-  pull_request:
+  pull_request_target:
     types:
       - closed
     branches:
@@ -11,17 +11,20 @@ jobs:
     if: github.event.pull_request.merged == true && contains(github.event.pull_request.labels.*.name, 'autorelease')
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      # With pull_request_target, only check out the merged commit and never run repository code.
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.merge_commit_sha }}
-          fetch-depth: '0'
+          token: ${{ secrets.OPENSOURCE_PAT }} # Use PAT to trigger the tag-push publish workflow.
 
-      - name: Bump version and push tag
-        uses: anothrNick/github-tag-action@v1
+      - name: Push release tag
         env:
-          GITHUB_TOKEN: ${{ secrets.OPENSOURCE_PAT }} # Use PAT to trigger workflows
-          CUSTOM_TAG: ${{ github.event.pull_request.title }}
-          WITH_V: false
-          PRERELEASE: false
+          RELEASE_TAG: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^2\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]; then
+            echo "::error::The autorelease PR title must be the 2.x release version."
+            exit 1
+          fi
+          git push origin "HEAD:refs/tags/$RELEASE_TAG"
