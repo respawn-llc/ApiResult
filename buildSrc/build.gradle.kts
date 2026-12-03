@@ -10,6 +10,7 @@ java {
 kotlin.compilerOptions.jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
 
 dependencies {
+    implementation(libs.detekt.gradle)
     implementation(libs.android.gradle)
     implementation(libs.kotlin.gradle)
     implementation(libs.dokka.gradle)

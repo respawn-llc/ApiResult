@@ -1,5 +1,6 @@
 plugins {
     id("pro.respawn.shared-library")
+    detektConvention
     alias(libs.plugins.maven.publish)
     dokkaDocumentation
 }
