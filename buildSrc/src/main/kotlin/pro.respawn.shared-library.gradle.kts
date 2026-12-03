@@ -58,7 +58,6 @@ extensions.configure<KotlinMultiplatformExtension> {
     mingwX64()
     iosArm64()
     iosSimulatorArm64()
-    iosX64()
     macosArm64()
     tvosArm64()
     tvosSimulatorArm64()
