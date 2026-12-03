@@ -8,7 +8,6 @@ app/release
 /captures
 .externalNativeBuild
 .cxx
-.java-version
 */detekt-report.*
 .apk
 app/release**/build/
@@ -160,7 +159,7 @@ hs_err_pid*
 /app/debug/output-metadata.json
 /.idea/deploymentTargetDropDown.xml
 /.idea/other.xml
-/.kotlin/
+.kotlin/
 
 ### Custom rules
 .firebase-service-account.json

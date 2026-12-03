@@ -1,23 +1,22 @@
 [versions]
-atomicfu = "0.30.0-beta"
-compose = "1.10.0"
-compose-activity = "1.12.2"
-compose-material3 = "1.4.0"
-composeDetektPlugin = "1.4.0"
-core-ktx = "1.17.0"
-coroutines = "1.10.2"
-dependencyAnalysisPlugin = "3.5.1"
-detekt = "1.23.8"
-detektFormattingPlugin = "1.23.8"
-dokka = "2.1.0"
-gradleAndroid = "8.13.0"
+atomicfu = "0.33.0"
+compose = "1.13.1"
+compose-activity = "1.13.0"
+compose-material3 = "1.5.0"
+composeDetektPlugin = "2.2.0"
+core-ktx = "1.19.1"
+coroutines = "1.11.0"
+dependencyAnalysisPlugin = "3.21.0"
+detekt = "2.0.0-alpha.6"
+dokka = "2.3.0"
+gradleAndroid = "9.5.3"
 gradleDoctorPlugin = "0.12.1"
-kotest = "6.0.7"
-kotlin = "2.3.0"
-lifecycle = "2.10.0"
-maven-publish-plugin = "0.35.0"
-turbine = "1.0.0"
-versionCatalogUpdatePlugin = "1.0.1"
+kotest = "6.2.7"
+kotlin = "2.5.0"
+lifecycle = "2.11.1"
+maven-publish-plugin = "0.37.0"
+turbine = "1.2.1"
+versionCatalogUpdatePlugin = "1.1.2"
 
 [libraries]
 android-gradle = { module = "com.android.tools.build:gradle", version.ref = "gradleAndroid" }
@@ -30,10 +29,10 @@ compose-material3 = { module = "androidx.compose.material3:material3", version.r
 compose-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "compose" }
 compose-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "compose" }
 compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }
-detekt-compose = { module = "ru.kode:detekt-rules-compose", version.ref = "composeDetektPlugin" }
-detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detektFormattingPlugin" }
-detekt-gradle = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "detekt" }
-detekt-libraries = { module = "io.gitlab.arturbosch.detekt:detekt-rules-libraries", version.ref = "detekt" }
+detekt-compose = { module = "ru.kode:detekt-rules-compose-detekt2", version.ref = "composeDetektPlugin" }
+detekt-formatting = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
+detekt-gradle = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+detekt-libraries = { module = "dev.detekt:detekt-rules-libraries", version.ref = "detekt" }
 dokka-android = { module = "org.jetbrains.dokka:android-documentation-plugin", version.ref = "dokka" }
 dokka-gradle = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
 kotest-assertions = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
@@ -50,6 +49,7 @@ kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test-common", version.ref 
 lifecycle-runtime = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycle" }
 
 [bundles]
+detekt = ["detekt-compose", "detekt-formatting", "detekt-libraries"]
 unittest = [
     "kotest-assertions",
     "kotest-assertions-table",
@@ -64,7 +64,7 @@ unittest = [
 atomicfu = { id = "org.jetbrains.kotlinx.atomicfu", version.ref = "atomicfu" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 dependencyAnalysis = { id = "com.autonomousapps.dependency-analysis", version.ref = "dependencyAnalysisPlugin" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 gradleDoctor = { id = "com.osacky.doctor", version.ref = "gradleDoctorPlugin" }
 kotest = { id = "io.kotest.multiplatform", version.ref = "kotest" }

@@ -126,10 +126,7 @@ class LoadingOperatorTests : FreeSpec({
             result.requireNotNull() shouldBe result
         }
         "then map returns the same value" {
-            result.map {
-                fail("Called map")
-                it + 1
-            } shouldBe result
+            result.map<Int, Int> { fail("Called map") } shouldBe result
         }
         "then mapOrDefault returns new value" {
             val default = 0
