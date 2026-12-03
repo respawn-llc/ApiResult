@@ -116,12 +116,18 @@ val detektSources = fileTree(layout.projectDirectory) {
     exclude(Config.Detekt.excludedFiles)
 }
 
-val detektLibraryConfig = layout.projectDirectory.file("detekt-libraries.yml")
+val detektConfig = layout.projectDirectory.file(Config.Detekt.configFile)
+
+allprojects {
+    pluginManager.withPlugin("dev.detekt") {
+        dependencies.add("detektPlugins", rootProject.libs.bundles.detekt)
+    }
+}
 
 detekt {
     buildUponDefaultConfig.set(true)
     parallel.set(true)
-    config.setFrom(layout.projectDirectory.file(Config.Detekt.configFile))
+    config.setFrom(detektConfig)
     source.setFrom(detektSources)
 }
 
@@ -133,9 +139,8 @@ subprojects {
     plugins.withType<MavenPublishBasePlugin> {
         // Whole-tree lint is syntax-only; published libraries need their compilation classpaths.
         pluginManager.apply("dev.detekt")
-        dependencies.add("detektPlugins", rootProject.libs.detekt.libraries)
         extensions.configure<DetektExtension> {
-            config.setFrom(detektLibraryConfig)
+            config.setFrom(detektConfig)
             buildUponDefaultConfig.set(true)
             disableDefaultRuleSets.set(true)
         }
@@ -174,8 +179,6 @@ rootProject.plugins.withType<YarnPlugin>().configureEach {
 }
 
 dependencies {
-    detektPlugins(rootProject.libs.detekt.formatting)
-    detektPlugins(rootProject.libs.detekt.compose)
     projects.run {
         listOf(
             core,

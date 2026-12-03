@@ -4,6 +4,18 @@ config:
   excludes: []
   checkExhaustiveness: true
 
+libraries:
+  active: true
+  ForbiddenPublicDataClass:
+    active: false
+  LibraryCodeMustSpecifyReturnType:
+    active: true
+    allowOmitUnit: true
+    includes: ['**/src/*Main/**']
+  LibraryEntitiesShouldNotBePublic:
+    active: true
+    includes: ['**/src/*Main/**/internal/**']
+
 processors:
   active: true
   exclude:
