@@ -24,6 +24,9 @@ kotlin {
         namespace = Config.namespace
         compileSdk(Config.compileSdk)
         minSdk = Config.minSdk
+        // The library has no Android platform references or resources. Building with a newer SDK
+        // must not make that SDK a requirement for consumers of the AAR.
+        aarMetadata { minCompileSdk = 1 }
         compilerOptions {
             jvmTarget = Config.jvmTarget
             freeCompilerArgs.addAll(Config.jvmCompilerArgs)

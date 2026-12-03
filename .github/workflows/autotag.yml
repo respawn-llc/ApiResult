@@ -10,21 +10,25 @@ jobs:
   build:
     if: github.event.pull_request.merged == true && contains(github.event.pull_request.labels.*.name, 'autorelease')
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    permissions: {}
     steps:
-      # With pull_request_target, only check out the merged commit and never run repository code.
-      - uses: actions/checkout@v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.merge_commit_sha }}
-          token: ${{ secrets.OPENSOURCE_PAT }} # Use PAT to trigger the tag-push publish workflow.
-
-      - name: Push release tag
+      # Do not check out PR code in this privileged workflow.
+      - name: Create release tag
         env:
+          GH_TOKEN: ${{ secrets.OPENSOURCE_PAT }} # Use PAT to trigger the tag-push publish workflow.
           RELEASE_TAG: ${{ github.event.pull_request.title }}
+          MERGE_COMMIT: ${{ github.event.pull_request.merge_commit_sha }}
         run: |
-          if [[ ! "$RELEASE_TAG" =~ ^2\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]; then
+          if [[ ! "$RELEASE_TAG" =~ ^2\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]] ||
+             ! git check-ref-format "refs/tags/$RELEASE_TAG"; then
             echo "::error::The autorelease PR title must be the 2.x release version."
             exit 1
           fi
-          git push origin "HEAD:refs/tags/$RELEASE_TAG"
+          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$MERGE_COMMIT" --jq .ref; then
+            existing="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq .object.sha)"
+            if [[ "$existing" != "$MERGE_COMMIT" ]]; then
+              echo "::error::Tag $RELEASE_TAG already points to $existing, not $MERGE_COMMIT."
+              exit 1
+            fi
+          fi

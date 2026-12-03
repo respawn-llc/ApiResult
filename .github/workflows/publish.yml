@@ -27,7 +27,8 @@ jobs:
     steps:
       - name: Validate release tag
         run: |
-          if [[ ! "$RELEASE_TAG" =~ ^2\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]; then
+          if [[ ! "$RELEASE_TAG" =~ ^2\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]] ||
+             ! git check-ref-format "refs/tags/$RELEASE_TAG"; then
             echo "::error::Supply an existing 2.x release tag."
             exit 1
           fi

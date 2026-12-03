@@ -76,7 +76,7 @@ public value class ApiResult<out T> private constructor(@PublishedApi internal v
 
         companion object {
 
-            fun create(e: Exception) = Error(e)
+            fun create(e: Exception): Error = Error(e)
         }
     }
 
